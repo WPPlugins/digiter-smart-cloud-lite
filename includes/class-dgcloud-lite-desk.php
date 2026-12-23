@@ -25,7 +25,7 @@ final class DGCloud_Lite_Desk {
 
 	public static function styles( $hook ) {
 		if ( 'toplevel_page_' . self::SLUG === $hook ) {
-			wp_enqueue_style( 'dgcloud-lite-desk', plugins_url( 'assets/desk.css', DGCLOUD_LITE_FILE ), array(), '1.0.0' );
+			wp_enqueue_style( 'dgcloud-lite-desk', plugins_url( 'assets/desk.css', DGCLOUD_LITE_FILE ), array(), '1.0.1' );
 		}
 	}
 

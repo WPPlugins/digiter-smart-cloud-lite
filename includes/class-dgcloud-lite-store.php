@@ -63,12 +63,12 @@ final class DGCloud_Lite_Store {
 	}
 
 	public static function valid_name( $name ) {
-		if ( ! is_string( $name ) || preg_match( '~[/\\\\\x00-\x1f\x7f]~', $name ) || str_starts_with( trim( $name ), '.' ) ) {
+		if ( ! is_string( $name ) || ! preg_match( '//u', $name ) || preg_match( '~[/\\\\\x00-\x1f\x7f]~', $name ) || str_starts_with( trim( $name ), '.' ) ) {
 			return '';
 		}
 		$name = sanitize_file_name( $name );
 		$extension = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
-		if ( empty( self::TYPES[ $extension ] ) || strlen( $name ) > 180 || '' === pathinfo( $name, PATHINFO_FILENAME ) ) {
+		if ( empty( self::TYPES[ $extension ] ) || preg_match_all( '/./us', $name ) > 180 || '' === pathinfo( $name, PATHINFO_FILENAME ) ) {
 			return '';
 		}
 		return $name;

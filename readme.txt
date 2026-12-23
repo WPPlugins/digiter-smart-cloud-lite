@@ -1,20 +1,24 @@
 === Digiter Smart Cloud Lite ===
 Contributors: digiterorg
-Tags: documents, private files, cloud, notes, storage
+Tags: file manager, document management, cloud storage, notes, private files
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Give WordPress uploaders a personal document workspace with private downloads, text editing, filename search and recoverable Trash.
+Give eligible WordPress users a personal document workspace with upload, private downloads, text editing, search and Trash.
 
 == Description ==
 
-[Website: digiter.org](https://digiter.org/) | [Full version / Shop](https://digiter.org/shop/?product=digiter-smart-cloud)
+[Website: digiter.org](https://digiter.org/) | [Full version / Shop](https://digiter.org/shop/?product=digiter-smart-cloud) | [Full-edition demo simulations](https://digiter.org/demo/)
 
 Smart Cloud Lite gives each WordPress account with the upload_files capability its own document desk. Upload a PDF, photograph or text file from one device and retrieve it after signing in to the same website from another. Write a plain-text note, find it by filename and edit it in your browser. A revision check prevents an old tab from overwriting newer edits.
+
+**Lite video overview**
+
+https://www.youtube.com/watch?v=qbRXWButlfg
 
 **Working with documents**
 
@@ -61,6 +65,10 @@ Open Trash and select Restore. Permanent deletion from Trash and uninstall requi
 1. The personal document workspace with file search, private downloads, text editing, upload and Trash.
 
 == Changelog ==
+
+= 1.0.1 =
+* Count file-name limits in Unicode characters rather than bytes.
+* Reject malformed UTF-8 file names while preserving valid multilingual names.
 
 = 1.0.0 =
 * Initial release with owner-scoped document storage, authenticated downloads, plain-text notes, search, revision checks and recoverable Trash.
