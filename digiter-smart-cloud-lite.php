@@ -3,7 +3,7 @@
  * Plugin Name: Digiter Smart Cloud Lite
  * Plugin URI: https://digiter.org/digiter-shop-documentation/digiter-smart-cloud/
  * Description: A personal document workspace with private uploads, editable text notes, authenticated downloads and a recoverable trash.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.6
  * Requires PHP: 8.2
  * Author: Digiter Team

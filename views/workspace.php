@@ -80,11 +80,33 @@ defined( 'ABSPATH' ) || exit;
 		</aside>
 	</div>
 	<footer class="dgcloud-card dgcloud-help">
-	<h2><?php esc_html_e( 'Workspace and Full version', 'digiter-smart-cloud-lite' ); ?></h2>
-	<p><?php esc_html_e( 'Your documents are stored in this site’s database. Trash keeps a file until you restore or permanently delete it. Download important documents before uninstalling.', 'digiter-smart-cloud-lite' ); ?></p>
-	<details><summary><?php esc_html_e( 'How to buy and install the Full version', 'digiter-smart-cloud-lite' ); ?></summary>
-	<p><?php esc_html_e( 'Select Digiter Smart Cloud in the Digiter Shop, review the offer and complete checkout. Download the Full ZIP and license from your order or Customer Account. Export any Lite files you want to keep. In Plugins → Add Plugin → Upload Plugin, install and activate Full, then enter its license. Upload your exported documents into the Full workspace.', 'digiter-smart-cloud-lite' ); ?></p></details>
-	<p><a href="https://digiter.org/"><?php esc_html_e( 'Digiter website', 'digiter-smart-cloud-lite' ); ?></a> · <a href="<?php echo esc_url( self::SHOP ); ?>"><?php esc_html_e( 'Full version / Shop', 'digiter-smart-cloud-lite' ); ?></a></p>
+		<h2><?php esc_html_e( 'Your workspace', 'digiter-smart-cloud-lite' ); ?></h2>
+		<p><?php esc_html_e( 'Your documents are stored in this site’s database. Trash keeps a file until you restore or permanently delete it. Download important documents before uninstalling.', 'digiter-smart-cloud-lite' ); ?></p>
+		<?php if ( current_user_can( 'manage_options' ) ) : ?>
+			<details id="dgcloud-versions">
+				<summary><?php esc_html_e( 'Compare Lite and Full', 'digiter-smart-cloud-lite' ); ?></summary>
+				<p><strong><?php esc_html_e( 'Lite (free)', 'digiter-smart-cloud-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Each user with upload permission gets a document workspace for TXT, PDF, PNG and JPEG files. The default limit is 1 MiB per file, subject to site limits. Lite has no customer billing.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><strong><?php esc_html_e( 'Full desktop', 'digiter-smart-cloud-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Authorized users get private desktops with folders, previews, Writer, Calendar and Mail for existing email accounts.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><strong><?php esc_html_e( 'Lifetime — self-hosted plugin', 'digiter-smart-cloud-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Run Full on one licensed WordPress domain using your own storage. Set user quotas and grant free access. This license does not include the hosted desktop on digiter.org.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><strong><?php esc_html_e( 'Monthly — hosted desktop', 'digiter-smart-cloud-lite' ); ?></strong><br>
+					<?php esc_html_e( 'Sign in on digiter.org while your subscription is active. Monthly includes no plugin ZIP or license key.', 'digiter-smart-cloud-lite' ); ?></p>
+				<h3><?php esc_html_e( 'Selling subscriptions to your own cloud service', 'digiter-smart-cloud-lite' ); ?></h3>
+				<p><?php esc_html_e( 'This requires self-hosted Full 2.10.0 or later. Confirm the available version before buying. On your licensed domain, connect your own PayPal Business account, choose monthly or annual billing, set a price and define the storage allowance. You receive customer payments directly.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><?php esc_html_e( 'The site owner can offer free and paid accounts on the same self-hosted installation. Grant free access and set individual quotas for some users while others pay for a subscription.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><?php esc_html_e( 'Your customers pay for access to your service. You may not resell the plugin or license key. Operator billing is disabled on digiter.org, which uses Digiter Shop.', 'digiter-smart-cloud-lite' ); ?></p>
+				<h3><?php esc_html_e( 'Moving your documents', 'digiter-smart-cloud-lite' ); ?></h3>
+				<p><?php esc_html_e( 'Back up the site. Each user should restore any documents needed from Trash and download the files they want to keep. Uninstalling Lite deletes every user’s Lite files.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p><?php esc_html_e( 'Review plan terms in Digiter Shop. For Lifetime, install the Full ZIP from your order through Plugins > Add New > Upload Plugin and activate the license. For Monthly, open your hosted desktop. The editions use separate storage, so upload your copies manually.', 'digiter-smart-cloud-lite' ); ?></p>
+				<p>
+					<a class="button" href="<?php echo esc_url( 'https://digiter.org/demo/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Full demo simulation', 'digiter-smart-cloud-lite' ); ?></a>
+					<a class="button" href="<?php echo esc_url( 'https://digiter.org/digiter-shop-documentation/digiter-smart-cloud/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Full documentation', 'digiter-smart-cloud-lite' ); ?></a>
+					<a class="button" href="<?php echo esc_url( self::SHOP ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Digiter Shop', 'digiter-smart-cloud-lite' ); ?></a>
+				</p>
+			</details>
+		<?php endif; ?>
 	</footer>
 </div>
 

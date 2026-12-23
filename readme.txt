@@ -4,7 +4,7 @@ Tags: file manager, document management, cloud storage, notes, private files
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Smart Cloud Lite gives each WordPress account with the upload_files capability i
 
 https://www.youtube.com/watch?v=qbRXWButlfg
 
-**Working with documents**
+**Working with documents in Lite**
 
 * Upload UTF-8 TXT, PDF, PNG and JPEG documents. Your site's allowed upload types also apply.
 * Create, edit, rename and download notes as ordinary TXT files.
@@ -32,15 +32,32 @@ The workspace uses your WordPress sign-in. Its storage is a dedicated table in t
 
 **Storage and privacy**
 
-The file limit defaults to 1 MiB per document. A site developer can change the maximum bytes using the dgcloud_lite_max_file_bytes filter. The effective limit also respects WordPress's upload limit, the database packet capacity and the MEDIUMBLOB column size. This is a local host resource setting. There is no account, license or paid quota required for any Lite feature.
+The file limit defaults to 1 MiB per document. A site developer can change the maximum bytes using the dgcloud_lite_max_file_bytes filter. The effective limit also respects WordPress's upload limit, the database packet capacity and the MEDIUMBLOB column size. This is a local host resource setting. Lite uses your WordPress account. It needs no Digiter account, license or paid quota.
 
 The database stores the account ID, filename, file bytes, size, modification time, revision and Trash status. The workspace enforces access per owner. File bytes are not encrypted by the plugin. People with database or backup access can read them. Include this table in your site's protected backups. There are no public file URLs, analytics, external storage services or background network requests.
 
 Trash is retained until its owner permanently deletes a file. Deactivation preserves data. Removing a WordPress user deletes their files, including Trash. Uninstall removes the plugin table and all accounts' workspace files. Download files you need to keep first. The Lite workspace supports single-site WordPress.
 
-**Optional Full version**
+**What the separate Full version adds**
 
-For Digiter's separate browser desktop, Cloud Viewer, Cloud Writer and mail integration, visit the [Digiter Smart Cloud shop](https://digiter.org/shop/?product=digiter-smart-cloud) and the [Full product documentation](https://digiter.org/digiter-shop-documentation/digiter-smart-cloud/). You can also open the shop from Smart Cloud Lite or the WordPress Plugins list. Review the product and terms on digiter.org, complete checkout and obtain the Full ZIP and license from your order or Customer Account. Download the Lite documents you want to move. Install Full under Plugins > Add Plugin > Upload Plugin, activate it, enter the license and upload your documents to the Full workspace. The two products use separate storage.
+Full gives each authorized user a private browser desktop with folders, file previews, Writer, Calendar and Mail for existing IMAP/SMTP accounts. Administrators can set storage quotas and grant access for free. Lite has no customer billing.
+
+* **Lifetime** gives you the self-hosted WordPress plugin for one licensed domain. You provide the server and storage, decide who has access and set each user’s quota. The license does not include hosted access on digiter.org.
+* **Monthly** gives you access to the desktop hosted on digiter.org while the subscription is active. This plan has no plugin ZIP or license key and cannot be used to run your own service.
+
+**Selling access to your own cloud service**
+
+Customer subscriptions require **self-hosted Full 2.10.0 or later** on your own licensed domain. Check the version offered in Digiter Shop before buying for this purpose. Connect your own PayPal Business account, set your price, choose monthly or annual billing and define the storage allowance. You receive payments directly and manage your customer relationships.
+
+The site owner can offer free and paid accounts on the same self-hosted installation. Grant free access and set individual quotas for some users while others pay for a subscription. Users with an active free grant cannot start a paid subscription.
+
+Customers buy access to the service you host. You may not resell the plugin or license key. This billing option is disabled on digiter.org, which uses Digiter Shop.
+
+**Before switching editions**
+
+Lite and Full use separate storage. Back up the site, restore any files you need from Trash and download the documents you want to move. **Uninstalling Lite deletes every user's Lite files.** Each user should check their copies before you remove Lite.
+
+Review the [Full documentation](https://digiter.org/digiter-shop-documentation/digiter-smart-cloud/) and plan terms in Digiter Shop. For Lifetime, download the ZIP and license from your order, test on staging, install through Plugins > Add New > Upload Plugin and activate the license. For Monthly, sign in to your hosted desktop on digiter.org. Upload your saved files to the new workspace manually. Lite never installs Full or transfers your files.
 
 == Installation ==
 
@@ -65,6 +82,9 @@ Open Trash and select Restore. Permanent deletion from Trash and uninstall requi
 1. The personal document workspace with file search, private downloads, text editing, upload and Trash.
 
 == Changelog ==
+
+= 1.0.2 =
+* Explain Lite storage limits, hosted and self-hosted plans, and how Full site owners can offer free and paid accounts together.
 
 = 1.0.1 =
 * Count file-name limits in Unicode characters rather than bytes.

@@ -25,7 +25,7 @@ final class DGCloud_Lite_Desk {
 
 	public static function styles( $hook ) {
 		if ( 'toplevel_page_' . self::SLUG === $hook ) {
-			wp_enqueue_style( 'dgcloud-lite-desk', plugins_url( 'assets/desk.css', DGCLOUD_LITE_FILE ), array(), '1.0.1' );
+			wp_enqueue_style( 'dgcloud-lite-desk', plugins_url( 'assets/desk.css', DGCLOUD_LITE_FILE ), array(), '1.0.2' );
 		}
 	}
 
@@ -40,7 +40,9 @@ final class DGCloud_Lite_Desk {
 
 	public static function links( $links ) {
 		array_unshift( $links, self::launcher() );
-		$links[] = '<a href="' . esc_url( self::SHOP ) . '">' . esc_html__( 'Buy Full version', 'digiter-smart-cloud-lite' ) . '</a>';
+		if ( current_user_can( 'manage_options' ) ) {
+			$links[] = '<a href="' . esc_url( self::SHOP ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Digiter Shop', 'digiter-smart-cloud-lite' ) . '</a>';
+		}
 		return $links;
 	}
 
